@@ -8,7 +8,7 @@ sealed interface HarvestResult {
 fun tryHarvest(bush: TomatoBush): HarvestResult{
     return try{
         HarvestResult.Picked(bush.harvest())
-    }catch(e: Exception){
+    }catch(e: NoTomatoException){
         HarvestResult.NotRipe
     }
 }
@@ -18,7 +18,7 @@ fun showHarvest(bush: TomatoBush){
         val ans = tryHarvest(bush)
         when (ans) {
             is HarvestResult.Picked -> {
-                println("Собрали ${ans.tomato.label()}")
+                println("Собрали: ${ans.tomato.label()}")
             }
             is HarvestResult.NotRipe -> {
                 println("Собирать пока рано")
