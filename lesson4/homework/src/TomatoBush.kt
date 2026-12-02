@@ -8,7 +8,7 @@ class TomatoBush(private val variety: String? = null) {
     fun water(can: WateringCan){
         can.pour()
         waterings++
-        if (waterings == 3) {
+        if (waterings % 3 == 0) {
             tomatoes.add(Tomato(variety))
         }
     }
